@@ -4,14 +4,6 @@ Demo --> https://nihu-wihu.github.io/Programming-Caesar-s-Cipher/
 
 <img width="481" height="415" alt="Screenshot2026-11-3011 01 17AM" src="https://github.com/user-attachments/assets/a67806dd-a236-4e1c-9922-b13654a358aa" />
 
-### How This Builds Upon Previous Courses
-This project brings together the core programming and web development skills I learned in earlier Girls Who Code tracks:
-- **Logic, Loops, and Conditionals (from my CYOA Game Project):** In my [Choose Your Own Adventure Game](Add-GitHub-Link-Here), I used nested conditionals and variables to track game states and branching paths. This project expands on that logic by combining `for` and `while` loops with index math to shift characters and handle wraparound boundaries across an entire string.
-
-- **Web Development & Hosting (from my Personal Website / HTML & CSS Track):** Using the HTML, CSS, and GitHub Pages deployment skills from my [Web Development Project](Add-GitHub-Link-Here), I wrapped this Python script in **PyScript** so anyone can encrypt and decrypt secret messages directly in their browser.
-
-- **Data Manipulation & User Input:** Building on basic input/output concepts, this program validates user keys, normalizes text with string methods (`.upper()`, `.lower()`, `.find()`), and dynamically supports both **Caesar** and **Atbash** ciphers.
-
 ### Project Requirements
 This project includes:
 - An opening message with the user that describes what the program will do.
