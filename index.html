@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Programming Caesar's Cipher</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Courier New", monospace;
+    }
+    .box {
+      width: 650px;
+      height: 450px;
+      overflow-y: auto;
+      background: #fff;
+      color: #111;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      white-space: pre-wrap;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .blue { color: #2563eb; }
+    input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font: inherit;
+      color: #2563eb;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="box">
+    <div id="log"></div>
+    <input id="in" placeholder="Type here and press Enter..." autofocus />
+  </div>
+
+  <script>
+    const log = document.getElementById("log");
+    const box = document.getElementById("box");
+    const input = document.getElementById("in");
+
+    // Global variables
+    const possibleCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 !?.";
+    let initialPosition = 0;
+    let shiftedPosition = 0;
+    let shiftedMessage = "";
+
+    let step = 0;
+    let cipher = "";
+    let initialMessage = "";
+    let mode = "";
+    let key = 0;
+    const maxKey = possibleCharacters.length - 1;
+
+    function say(t) {
+      log.textContent += t + "\n";
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function reply(t) {
+      log.textContent += "\n";
+      const span = document.createElement("span");
+      span.className = "blue";
+      span.textContent = t;
+      log.appendChild(span);
+      log.appendChild(document.createTextNode("\n"));
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function processMessage() {
+      shiftedMessage = "";
+
+      for (const character of initialMessage) {
+        if (possibleCharacters.includes(character)) {
+          initialPosition = possibleCharacters.indexOf(character);
+
+          if (cipher.toLowerCase() === "caesar") {
+            if (mode.toLowerCase() === "encrypt") {
+              shiftedPosition = initialPosition + key;
+            } else if (mode.toLowerCase() === "decrypt") {
+              shiftedPosition = initialPosition - key;
+            }
+
+            if (shiftedPosition >= possibleCharacters.length) {
+              shiftedPosition = shiftedPosition - possibleCharacters.length;
+            } else if (shiftedPosition < 0) {
+              shiftedPosition = shiftedPosition + possibleCharacters.length;
+            }
+          } else if (cipher.toLowerCase() === "atbash") {
+            shiftedPosition = (possibleCharacters.length - 1) - initialPosition;
+          }
+
+          shiftedMessage = shiftedMessage + possibleCharacters[shiftedPosition];
+        } else {
+          shiftedMessage = shiftedMessage + character;
+        }
+      }
+
+      say(`Your ${mode.toLowerCase()}ed message is: ${shiftedMessage}`);
+      say("\nWould you like to run the program again? (yes/no) ");
+      step = 4;
+    }
+
+    // Introduction
+    say("Welcome! This program will encrypt or decrypt your secret message using the Caesar or Atbash cipher. \n\nWhen creating your message, you may only choose from the following characters: " + possibleCharacters + "\n\nLet's get started!\n\nWhich cipher do you want to use? (caesar/atbash) ");
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const val = input.value;
+      input.value = "";
+      reply(val);
+
+      if (step === 0) {
+        cipher = val.trim();
+        say("What is your message? ");
+        step = 1;
+      } else if (step === 1) {
+        initialMessage = val.toUpperCase();
+        say("Do you want to encrypt or decrypt? ");
+        step = 2;
+      } else if (step === 2) {
+        mode = val.trim();
+        if (cipher.toLowerCase() === "caesar") {
+          say(`What is the key? Choose a number from 0 to ${maxKey}. `);
+          step = 3;
+        } else {
+          processMessage();
+        }
+      } else if (step === 3) {
+        const parsedKey = parseInt(val.trim(), 10);
+        if (isNaN(parsedKey) || parsedKey < 0 || parsedKey > maxKey) {
+          say(`Invalid key. Choose a number from 0 to ${maxKey}. `);
+        } else {
+          key = parsedKey;
+          processMessage();
+        }
+      } else if (step === 4) {
+        const runAgain = val.trim().toLowerCase();
+        if (runAgain === "yes" || runAgain === "y") {
+          say("Which cipher do you want to use? (caesar/atbash) ");
+          step = 0;
+        } else {
+          input.remove();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
