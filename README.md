@@ -2,7 +2,7 @@
 
 Demo -->
 
-![Screenshot of the Caesar & Atbash Secret Cipher web app](screenshot.png)
+<img width="481" height="415" alt="Screenshot2026-11-3011 01 17AM" src="https://github.com/user-attachments/assets/a67806dd-a236-4e1c-9922-b13654a358aa" />
 
 ### How This Builds Upon Previous Courses
 This project brings together the core programming and web development skills I learned in earlier Girls Who Code tracks:
